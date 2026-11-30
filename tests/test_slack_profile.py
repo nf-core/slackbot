@@ -41,6 +41,8 @@ class TestNormaliseGithubUsername:
             "https://github.com/octocat",
             "http://github.com/octocat",
             "github.com/octocat",
+            "www.github.com/octocat",
+            "https://www.github.com/octocat",
         ],
     )
     def test_url_forms(self, raw: str) -> None:

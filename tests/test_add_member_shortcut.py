@@ -222,6 +222,10 @@ class TestExtractGithubHandle:
         text = "*Which is your GitHub handle?*\n<https://github.com/octocat|github.com/octocat>"
         assert _extract_github_handle_from_text(text) == "octocat"
 
+    def test_www_url_extracted(self) -> None:
+        text = "*Which is your GitHub handle?*\n<http://www.github.com/kroy3|www.github.com/kroy3>"
+        assert _extract_github_handle_from_text(text) == "kroy3"
+
     def test_slack_auto_linked_url_without_display_extracted(self) -> None:
         text = "*Which is your GitHub handle?*\n<https://github.com/octocat>"
         assert _extract_github_handle_from_text(text) == "octocat"

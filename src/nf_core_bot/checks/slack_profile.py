@@ -231,7 +231,7 @@ def normalise_github_username(raw: str) -> str | None:
 
     Handles:
     - ``https://github.com/octocat``
-    - ``github.com/octocat``
+    - ``github.com/octocat`` / ``www.github.com/octocat``
     - ``@octocat``
     - ``octocat``
     - Slack auto-linked URLs: ``<https://github.com/octocat>`` and
@@ -247,7 +247,7 @@ def normalise_github_username(raw: str) -> str | None:
         raw = slack_link.group(1)
 
     # URL form — extract the first path segment before any other cleanup.
-    url_match = re.match(r"(?:https?://)?github\.com/([A-Za-z0-9_.-]+)", raw)
+    url_match = re.match(r"(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9_.-]+)", raw)
     if url_match:
         raw = url_match.group(1)
 
