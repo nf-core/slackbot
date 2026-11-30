@@ -19,7 +19,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 import boto3
-from icalendar import Calendar, Event  # type: ignore[import-untyped]
+from icalendar import Calendar, Event
 
 from nf_core_bot import config
 from nf_core_bot.db.oncall import get_calendar_token, list_roster
